@@ -30,14 +30,11 @@ class _RegisterPageState extends State<RegisterPage> {
 
     if (mounted) {
       if (success) {
-        await _storageService.saveLoginState(true, username: username);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Registration successful!'), backgroundColor: Colors.green),
+            const SnackBar(content: Text('Registration successful! Please login.'), backgroundColor: Colors.green),
           );
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (context) => HomePage()),
-          );
+          Navigator.of(context).pop(); // Go back to LoginPage
         }
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
